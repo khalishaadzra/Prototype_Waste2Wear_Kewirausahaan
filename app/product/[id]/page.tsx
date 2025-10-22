@@ -18,7 +18,7 @@ const productData: Record<string, any> = {
     originalMaterial: "Sisa Produksi Kain Katun Berkualitas Tinggi",
     weight: "50 kg",
     description:
-      "Kain Perca Katun premium dari sisa produksi pabrik tekstil terkemuka. Bahan berkualitas tinggi yang cocok untuk berbagai kebutuhan produksi fashion dan home textile. Setiap batch telah melalui quality control ketat.",
+      "Kain Perca Katun premium dari sisa produksi pabrik tekstil terpercaya. Bahan berkualitas tinggi yang cocok untuk berbagai kebutuhan produksi fashion dan home textile. Setiap batch telah melalui quality control ketat.",
     story:
       "Kami bermitra dengan pabrik tekstil terkemuka untuk mengumpulkan Kain Perca Katun berkualitas tinggi. Limbah ini adalah sisa produksi yang masih dalam kondisi sempurna namun tidak dapat dijual sebagai produk utama. Dengan program ini, kami membantu mengurangi limbah tekstil sambil memberikan akses ke bahan berkualitas dengan harga terjangkau untuk produsen kreatif.",
     features: [

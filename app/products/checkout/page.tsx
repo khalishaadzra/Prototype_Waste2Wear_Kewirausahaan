@@ -30,10 +30,10 @@ export default function CheckoutPage() {
   const cartItems = [
     {
       id: 1,
-      name: "Limbah Kain Katun Premium 50kg",
+      name: "Kain Perca Katun Premium 50kg",
       price: 250000,
       quantity: 2,
-      image: "/cotton-fabric-waste.jpg",
+      image: "/limbah-kain-katun-premium.jpg",
       seller: "PT Tekstil Jaya",
     },
     {
@@ -44,7 +44,7 @@ export default function CheckoutPage() {
       image: "/denim-waste-rolls.jpg",
       seller: "Konveksi Bandung",
     },
-  ]
+  ];
 
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0)
   const shippingCost = 50000
@@ -200,7 +200,7 @@ export default function CheckoutPage() {
               <div className="space-y-4 mb-6 pb-6 border-b border-gray-200">
                 {cartItems.map((item) => (
                   <div key={item.id} className="flex gap-3">
-                    <div className="w-16 h-16 rounded-lg overflow-hidden bg-gray-200 flex-shrink-0">
+                    <div className="w-16 h-16 rounded-lg overflow-hidden bg-gray-200 shrink-0">
                       <Image
                         src={item.image || "/placeholder.svg"}
                         alt={item.name}

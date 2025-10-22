@@ -68,22 +68,22 @@ export default function CreateProductPage() {
   return (
     <div className="bg-ivory min-h-screen py-12 px-4">
       {showSuccessModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl p-8 max-w-md w-full mx-4 text-center shadow-lg">
-            <div className="text-6xl mb-4">✓</div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Produk Berhasil Dipublikasikan!</h2>
-            <p className="text-gray-600 mb-6">
-              Produk Anda telah berhasil ditambahkan ke marketplace. Anda akan diarahkan ke halaman utama dalam beberapa
-              detik.
-            </p>
-            <div className="flex items-center justify-center gap-2 text-teal-600">
-              <div className="w-2 h-2 bg-teal-600 rounded-full animate-bounce"></div>
-              <div className="w-2 h-2 bg-teal-600 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></div>
-              <div className="w-2 h-2 bg-teal-600 rounded-full animate-bounce" style={{ animationDelay: "0.4s" }}></div>
-            </div>
+      <div className="fixed inset-0 backdrop-blur-sm bg-white/40 flex items-center justify-center z-50 animate-fade-in">
+        <div className="bg-white rounded-2xl p-8 max-w-md w-full mx-4 text-center shadow-2xl transform animate-scale-up">
+          <div className="text-6xl mb-4 text-green-600">✓</div>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Produk Berhasil Dipublikasikan!</h2>
+          <p className="text-gray-600 mb-6">
+            Produk Anda telah berhasil ditambahkan ke marketplace. Anda akan diarahkan ke halaman utama dalam beberapa
+            detik.
+          </p>
+          <div className="flex items-center justify-center gap-2 text-teal-600">
+            <div className="w-2 h-2 bg-teal-600 rounded-full animate-bounce"></div>
+            <div className="w-2 h-2 bg-teal-600 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></div>
+            <div className="w-2 h-2 bg-teal-600 rounded-full animate-bounce" style={{ animationDelay: "0.4s" }}></div>
           </div>
         </div>
-      )}
+      </div>
+    )}
 
       <div className="max-w-4xl mx-auto">
         {/* Header */}

@@ -49,13 +49,18 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 to-green-50 flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-linear-to-br from-teal-50 to-green-50 flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
             <div className="w-16 h-16 relative rounded-lg overflow-hidden">
-              <Image src="/images/logo-waste2wear.png" alt="Waste2Wear Logo" fill className="object-contain" />
+              <Image
+                src="/images/logo-waste2wear.png"
+                alt="Waste2Wear Logo"
+                fill
+                className="object-contain"
+              />
             </div>
           </div>
           <h1 className="text-3xl font-bold text-gray-900">Waste2Wear</h1>
@@ -66,7 +71,9 @@ export default function LoginPage() {
         <div className="bg-white rounded-3xl shadow-lg p-8 mb-6">
           {success && (
             <div className="mb-6 p-4 bg-green-50 border-2 border-green-200 rounded-xl">
-              <p className="text-green-700 font-semibold text-center">Login berhasil! Mengalihkan...</p>
+              <p className="text-green-700 font-semibold text-center">
+                Login berhasil! Mengalihkan...
+              </p>
             </div>
           )}
 
@@ -79,7 +86,10 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Email */}
             <div>
-              <label htmlFor="email" className="block text-sm font-semibold text-gray-900 mb-2">
+              <label
+                htmlFor="email"
+                className="block text-sm font-semibold text-gray-900 mb-2"
+              >
                 Email
               </label>
               <input
@@ -96,7 +106,10 @@ export default function LoginPage() {
 
             {/* Password */}
             <div>
-              <label htmlFor="password" className="block text-sm font-semibold text-gray-900 mb-2">
+              <label
+                htmlFor="password"
+                className="block text-sm font-semibold text-gray-900 mb-2"
+              >
                 Kata Sandi
               </label>
               <input
@@ -123,7 +136,10 @@ export default function LoginPage() {
                 />
                 <span className="text-sm text-gray-600">Ingat saya</span>
               </label>
-              <Link href="#" className="text-sm text-teal-600 hover:text-teal-700 font-medium">
+              <Link
+                href="#"
+                className="text-sm text-teal-600 hover:text-teal-700 font-medium"
+              >
                 Lupa kata sandi?
               </Link>
             </div>
@@ -205,12 +221,15 @@ export default function LoginPage() {
         <div className="text-center">
           <p className="text-gray-600">
             Belum punya akun?{" "}
-            <Link href="/register" className="text-teal-600 font-semibold hover:text-teal-700">
+            <Link
+              href="/register"
+              className="text-teal-600 font-semibold hover:text-teal-700"
+            >
               Daftar di sini
             </Link>
           </p>
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -1,34 +1,38 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { useState } from "react"
-import Image from "next/image"
-import { useAuth } from "@/app/auth-context"
-import { usePathname, useRouter } from "next/navigation"
+import Link from "next/link";
+import { useState } from "react";
+import Image from "next/image";
+import { useAuth } from "@/app/auth-context";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [isProfileOpen, setIsProfileOpen] = useState(false)
-  const { user, logout } = useAuth()
-  const pathname = usePathname()
-  const router = useRouter()
+  const [isOpen, setIsOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const pathname = usePathname();
+  const router = useRouter();
 
-  const isPublicPage = pathname === "/" || pathname === "/login" || pathname === "/register"
+  const isPublicPage =
+    pathname === "/" || pathname === "/login" || pathname === "/register";
   if (isPublicPage) {
-    return null
+    return null;
   }
 
-  const handleLogout = () => {
-    router.replace("/")
-    logout()
-  }
+  const handleLogout = async () => {
+    await logout(); // tunggu logout selesai
+    router.push("/"); // baru arahkan ke landing page
+  };
 
   return (
     <nav className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link href="/home" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          <Link
+            href="/home"
+            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+          >
             <div className="w-10 h-10 relative rounded-full overflow-hidden bg-teal-50 border-2 border-teal-600 flex items-center justify-center flex-shrink-0">
               <Image
                 src="/images/logo-waste2wear.png"
@@ -38,7 +42,9 @@ export default function Navbar() {
                 className="object-contain"
               />
             </div>
-            <span className="text-xl font-bold text-teal-600 hidden sm:inline">Waste2Wear</span>
+            <span className="text-xl font-bold text-teal-600 hidden sm:inline">
+              Waste2Wear
+            </span>
           </Link>
 
           {/* Search Bar */}
@@ -52,10 +58,16 @@ export default function Navbar() {
 
           {/* Navigation Links */}
           <div className="hidden md:flex items-center gap-8">
-            <Link href="/products/search" className="text-gray-700 hover:text-teal-600 font-medium transition-colors">
+            <Link
+              href="/products/search"
+              className="text-gray-700 hover:text-teal-600 font-medium transition-colors"
+            >
               Jelajahi
             </Link>
-            <Link href="/products/create" className="text-gray-700 hover:text-teal-600 font-medium transition-colors">
+            <Link
+              href="/products/create"
+              className="text-gray-700 hover:text-teal-600 font-medium transition-colors"
+            >
               Jual
             </Link>
 
@@ -66,9 +78,16 @@ export default function Navbar() {
                   className="flex items-center gap-2 hover:opacity-80 transition-opacity"
                 >
                   <div className="w-10 h-10 relative rounded-full overflow-hidden border-2 border-teal-600">
-                    <Image src={user.avatar || "/placeholder.svg"} alt={user.name} fill className="object-cover" />
+                    <Image
+                      src={user.avatar || "/placeholder.svg "}
+                      alt={user.name}
+                      fill
+                      className="object-cover"
+                    />
                   </div>
-                  <span className="text-sm font-semibold text-gray-900 hidden sm:inline">{user.name}</span>
+                  <span className="text-sm font-semibold text-gray-900 hidden sm:inline">
+                    {user.name}
+                  </span>
                 </button>
 
                 {/* Profile Dropdown */}
@@ -91,8 +110,8 @@ export default function Navbar() {
                     <hr className="my-2" />
                     <button
                       onClick={() => {
-                        handleLogout()
-                        setIsProfileOpen(false)
+                        handleLogout();
+                        setIsProfileOpen(false);
                       }}
                       className="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50 transition-colors font-medium"
                     >
@@ -103,7 +122,7 @@ export default function Navbar() {
               </div>
             ) : (
               <Link
-                href="/login"
+                href="/"
                 className="px-6 py-2 bg-teal-600 text-white rounded-full hover:bg-teal-700 font-medium transition-colors"
               >
                 Masuk
@@ -116,8 +135,18 @@ export default function Navbar() {
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 6h16M4 12h16M4 18h16"
+              />
             </svg>
           </button>
         </div>
@@ -131,27 +160,39 @@ export default function Navbar() {
               className="w-full px-4 py-2 border-2 border-gray-200 rounded-full mb-4 focus:outline-none focus:border-teal-600"
             />
             <div className="flex flex-col gap-3">
-              <Link href="/products/search" className="text-gray-700 hover:text-teal-600 font-medium">
+              <Link
+                href="/products/search"
+                className="text-gray-700 hover:text-teal-600 font-medium"
+              >
                 Jelajahi
               </Link>
-              <Link href="/products/create" className="text-gray-700 hover:text-teal-600 font-medium">
+              <Link
+                href="/products/create"
+                className="text-gray-700 hover:text-teal-600 font-medium"
+              >
                 Jual
               </Link>
               {user ? (
                 <>
-                  <Link href="/profile" className="text-gray-700 hover:text-teal-600 font-medium">
+                  <Link
+                    href="/profile"
+                    className="text-gray-700 hover:text-teal-600 font-medium"
+                  >
                     Profil Saya
                   </Link>
                   <button
-                    onClick={() => handleLogout()}
-                    className="text-left text-red-600 hover:text-red-700 font-medium"
+                    onClick={() => {
+                      handleLogout();
+                      setIsProfileOpen(false);
+                    }}
+                    className="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50 transition-colors font-medium"
                   >
                     Keluar
                   </button>
                 </>
               ) : (
                 <Link
-                  href="/login"
+                  href="/"
                   className="px-6 py-2 bg-teal-600 text-white rounded-full hover:bg-teal-700 font-medium text-center"
                 >
                   Masuk
@@ -162,5 +203,5 @@ export default function Navbar() {
         )}
       </div>
     </nav>
-  )
+  );
 }

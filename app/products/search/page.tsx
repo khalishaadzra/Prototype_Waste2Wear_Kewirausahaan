@@ -1,23 +1,30 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import Image from "next/image"
-import { useState } from "react"
+import Link from "next/link";
+import Image from "next/image";
+import { useState } from "react";
 
 export default function SearchPage() {
-  const [selectedCategory, setSelectedCategory] = useState("all")
-  const [priceRange, setPriceRange] = useState([0, 5000000])
-  const [sortBy, setSortBy] = useState("relevant")
-  const [showFilters, setShowFilters] = useState(false)
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [priceRange, setPriceRange] = useState([0, 5000000]);
+  const [sortBy, setSortBy] = useState("relevant");
+  const [showFilters, setShowFilters] = useState(false);
 
-  const categories = ["Semua", "Kain Katun", "Denim", "Pakaian Bekas", "Limbah Konveksi", "Kain Spesial"]
+  const categories = [
+    "Semua",
+    "Kain Katun",
+    "Denim",
+    "Pakaian Bekas",
+    "Limbah Konveksi",
+    "Kain Spesial",
+  ];
 
   const products = [
     {
       id: 1,
-      name: "Limbah Kain Katun Premium",
+      name: "Kain Perca Katun Premium",
       price: 250000,
-      image: "/textile-waste-cotton.jpg",
+      image: "/limbah-kain-katun-premium.jpg",
       category: "Kain Katun",
       rating: 4.8,
       reviews: 24,
@@ -37,9 +44,9 @@ export default function SearchPage() {
     },
     {
       id: 3,
-      name: "Pakaian Bekas Pilihan Premium",
+      name: "Kain Jacquard Motif",
       price: 120000,
-      image: "/used-clothing-bundle.jpg",
+      image: "/jacquard-fabric.jpg",
       category: "Pakaian Bekas",
       rating: 4.7,
       reviews: 12,
@@ -48,25 +55,25 @@ export default function SearchPage() {
     },
     {
       id: 4,
-      name: "Limbah Kain Jacquard Motif",
-      price: 350000,
-      image: "/jacquard-fabric-waste.jpg",
-      category: "Kain Spesial",
-      rating: 4.9,
-      reviews: 31,
-      condition: "Baru",
-      quantity: "25 kg",
-    },
-    {
-      id: 5,
       name: "Sisa Kain Linen Berkualitas",
       price: 85000,
-      image: "/linen-waste-fabric.jpg",
-      category: "Kain Katun",
+      image: "/linen-fabric-waste.jpg",
+      category: "Kain Linen",
       rating: 4.6,
       reviews: 15,
       condition: "Sangat Baik",
       quantity: "15 kg",
+    },
+    {
+      id: 5,
+      name: "Sisa Kain Sutra Daur Ulang",
+      price: 145000,
+      image: "/recycled-silk-fabric.jpg",
+      category: "Kain Sutra",
+      rating: 4.8,
+      reviews: 14,
+      condition: "Baik",
+      quantity: "10 kg",
     },
     {
       id: 6,
@@ -94,38 +101,45 @@ export default function SearchPage() {
       id: 8,
       name: "Sisa Kain Katun Organik",
       price: 65000,
-      image: "/organic-cotton-waste.jpg",
+      image: "/cotton-fabric-waste.jpg",
       category: "Kain Katun",
       rating: 4.9,
       reviews: 28,
       condition: "Sangat Baik",
       quantity: "20 kg",
     },
-  ]
+  ];
+
+  
 
   const filteredProducts = products.filter((product) => {
     const categoryMatch =
-      selectedCategory === "all" || product.category.toLowerCase() === selectedCategory.toLowerCase()
-    const priceMatch = product.price >= priceRange[0] && product.price <= priceRange[1]
-    return categoryMatch && priceMatch
-  })
+      selectedCategory === "all" ||
+      product.category.toLowerCase() === selectedCategory.toLowerCase();
+    const priceMatch =
+      product.price >= priceRange[0] && product.price <= priceRange[1];
+    return categoryMatch && priceMatch;
+  });
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("id-ID", {
       style: "currency",
       currency: "IDR",
       minimumFractionDigits: 0,
-    }).format(price)
-  }
+    }).format(price);
+  };
 
   return (
     <div className="bg-ivory min-h-screen py-12 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Jelajahi Bahan Tekstil Bekas</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">
+            Jelajahi Bahan Tekstil Bekas
+          </h1>
           <p className="text-gray-600">
-            Temukan limbah tekstil berkualitas dari penyedia terpercaya untuk produksi Anda
+            Temukan limbah tekstil berkualitas dari penyedia terpercaya untuk
+            produksi Anda
           </p>
         </div>
 
@@ -149,7 +163,10 @@ export default function SearchPage() {
             <div className="bg-white rounded-2xl p-6 shadow-sm sticky top-24">
               <div className="flex justify-between items-center mb-6 lg:hidden">
                 <h2 className="text-xl font-bold">Filter</h2>
-                <button onClick={() => setShowFilters(false)} className="text-gray-500 hover:text-gray-700">
+                <button
+                  onClick={() => setShowFilters(false)}
+                  className="text-gray-500 hover:text-gray-700"
+                >
                   ✕
                 </button>
               </div>
@@ -161,7 +178,11 @@ export default function SearchPage() {
                   {categories.map((category) => (
                     <button
                       key={category}
-                      onClick={() => setSelectedCategory(category === "Semua" ? "all" : category.toLowerCase())}
+                      onClick={() =>
+                        setSelectedCategory(
+                          category === "Semua" ? "all" : category.toLowerCase()
+                        )
+                      }
                       className={`w-full text-left px-4 py-2 rounded-lg transition-colors ${
                         (category === "Semua" && selectedCategory === "all") ||
                         category.toLowerCase() === selectedCategory
@@ -180,26 +201,34 @@ export default function SearchPage() {
                 <h3 className="font-semibold text-gray-900 mb-4">Harga</h3>
                 <div className="space-y-3">
                   <div>
-                    <label className="text-sm text-gray-600">Dari: {formatPrice(priceRange[0])}</label>
+                    <label className="text-sm text-gray-600">
+                      Dari: {formatPrice(priceRange[0])}
+                    </label>
                     <input
                       type="range"
                       min="0"
                       max="5000000"
                       step="50000"
                       value={priceRange[0]}
-                      onChange={(e) => setPriceRange([Number(e.target.value), priceRange[1]])}
+                      onChange={(e) =>
+                        setPriceRange([Number(e.target.value), priceRange[1]])
+                      }
                       className="w-full"
                     />
                   </div>
                   <div>
-                    <label className="text-sm text-gray-600">Hingga: {formatPrice(priceRange[1])}</label>
+                    <label className="text-sm text-gray-600">
+                      Hingga: {formatPrice(priceRange[1])}
+                    </label>
                     <input
                       type="range"
                       min="0"
                       max="5000000"
                       step="50000"
                       value={priceRange[1]}
-                      onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
+                      onChange={(e) =>
+                        setPriceRange([priceRange[0], Number(e.target.value)])
+                      }
                       className="w-full"
                     />
                   </div>
@@ -211,8 +240,14 @@ export default function SearchPage() {
                 <h3 className="font-semibold text-gray-900 mb-4">Rating</h3>
                 <div className="space-y-2">
                   {[5, 4, 3, 2, 1].map((rating) => (
-                    <label key={rating} className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" className="w-4 h-4 rounded border-gray-300 text-teal-600" />
+                    <label
+                      key={rating}
+                      className="flex items-center gap-2 cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        className="w-4 h-4 rounded border-gray-300 text-teal-600"
+                      />
                       <span className="text-sm text-gray-700">
                         {"★".repeat(rating)}
                         {"☆".repeat(5 - rating)}
@@ -227,8 +262,14 @@ export default function SearchPage() {
                 <h3 className="font-semibold text-gray-900 mb-4">Kondisi</h3>
                 <div className="space-y-2">
                   {["Baru", "Sangat Baik", "Baik", "Cukup"].map((condition) => (
-                    <label key={condition} className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" className="w-4 h-4 rounded border-gray-300 text-teal-600" />
+                    <label
+                      key={condition}
+                      className="flex items-center gap-2 cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        className="w-4 h-4 rounded border-gray-300 text-teal-600"
+                      />
                       <span className="text-sm text-gray-700">{condition}</span>
                     </label>
                   ))}
@@ -249,7 +290,11 @@ export default function SearchPage() {
                   Filter
                 </button>
                 <span className="text-gray-600">
-                  Menampilkan <span className="font-semibold">{filteredProducts.length}</span> produk
+                  Menampilkan{" "}
+                  <span className="font-semibold">
+                    {filteredProducts.length}
+                  </span>{" "}
+                  produk
                 </span>
               </div>
 
@@ -286,16 +331,24 @@ export default function SearchPage() {
                       </div>
                     </div>
                     <div className="p-4 flex-1 flex flex-col">
-                      <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2 flex-1">{product.name}</h3>
+                      <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2 flex-1">
+                        {product.name}
+                      </h3>
                       <div className="flex items-center gap-1 mb-3">
                         <div className="flex text-yellow-400 text-sm">
                           {[...Array(5)].map((_, i) => (
-                            <span key={i}>{i < Math.floor(product.rating) ? "★" : "☆"}</span>
+                            <span key={i}>
+                              {i < Math.floor(product.rating) ? "★" : "☆"}
+                            </span>
                           ))}
                         </div>
-                        <span className="text-xs text-gray-600">({product.reviews})</span>
+                        <span className="text-xs text-gray-600">
+                          ({product.reviews})
+                        </span>
                       </div>
-                      <p className="text-xl font-bold text-teal-600">{formatPrice(product.price)}</p>
+                      <p className="text-xl font-bold text-teal-600">
+                        {formatPrice(product.price)}
+                      </p>
                     </div>
                   </div>
                 </Link>
@@ -311,7 +364,9 @@ export default function SearchPage() {
                 <button
                   key={page}
                   className={`px-4 py-2 rounded-lg transition-colors ${
-                    page === 1 ? "bg-teal-600 text-white" : "border-2 border-gray-200 hover:bg-gray-100"
+                    page === 1
+                      ? "bg-teal-600 text-white"
+                      : "border-2 border-gray-200 hover:bg-gray-100"
                   }`}
                 >
                   {page}
@@ -325,5 +380,5 @@ export default function SearchPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }

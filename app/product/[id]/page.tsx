@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Heart, Leaf, Truck, Shield, RotateCcw } from "lucide-react"
-import Link from "next/link"
+import { useState } from "react";
+import { Heart, Leaf, Truck, Shield, RotateCcw } from "lucide-react";
+import Link from "next/link";
 
 const productData: Record<string, any> = {
   "1": {
     id: "1",
-    title: "Limbah Kain Katun Premium",
+    title: "Kain Perca Katun Premium",
     price: 250000,
     rating: 4.0,
     reviews: 24,
@@ -18,15 +18,15 @@ const productData: Record<string, any> = {
     originalMaterial: "Sisa Produksi Kain Katun Berkualitas Tinggi",
     weight: "50 kg",
     description:
-      "Limbah kain katun premium dari sisa produksi pabrik tekstil terkemuka. Bahan berkualitas tinggi yang cocok untuk berbagai kebutuhan produksi fashion dan home textile. Setiap batch telah melalui quality control ketat.",
+      "Kain Perca Katun premium dari sisa produksi pabrik tekstil terkemuka. Bahan berkualitas tinggi yang cocok untuk berbagai kebutuhan produksi fashion dan home textile. Setiap batch telah melalui quality control ketat.",
     story:
-      "Kami bermitra dengan pabrik tekstil terkemuka untuk mengumpulkan limbah kain katun berkualitas tinggi. Limbah ini adalah sisa produksi yang masih dalam kondisi sempurna namun tidak dapat dijual sebagai produk utama. Dengan program ini, kami membantu mengurangi limbah tekstil sambil memberikan akses ke bahan berkualitas dengan harga terjangkau untuk produsen kreatif.",
+      "Kami bermitra dengan pabrik tekstil terkemuka untuk mengumpulkan Kain Perca Katun berkualitas tinggi. Limbah ini adalah sisa produksi yang masih dalam kondisi sempurna namun tidak dapat dijual sebagai produk utama. Dengan program ini, kami membantu mengurangi limbah tekstil sambil memberikan akses ke bahan berkualitas dengan harga terjangkau untuk produsen kreatif.",
     features: [
       "Berat: 50 kg per batch",
       "Jenis: Kain Katun 100%",
       "Kondisi: Baru, tidak pernah digunakan",
       "Warna: Campuran (putih, cream, warna pastel)",
-      "Lebar: Bervariasi 100-150 cm",
+      "Lebar: Bervariasi 50 cm",
       "Packaging: Dalam karung rapi",
     ],
     shipping: "Gratis ongkir ke seluruh Indonesia",
@@ -63,14 +63,14 @@ const productData: Record<string, any> = {
   },
   "3": {
     id: "3",
-    title: "Pakaian Bekas Pilihan Premium",
+    title: "Kain Jacquard Motif",
     price: 120000,
     rating: 4.0,
     reviews: 12,
     seller: "Koleksi Pakaian Upcycled",
     sellerRating: 4.6,
-    images: ["/pakaian-bekas-pilihan-premium.jpg"],
-    material: "Pakaian Bekas",
+    images: ["/jacquard-fabric.jpg"],
+    material: "Kain Bekas",
     originalMaterial: "Pakaian Bekas Pilihan dari Donasi Berkualitas",
     weight: "100 pcs",
     description:
@@ -89,13 +89,42 @@ const productData: Record<string, any> = {
     warranty: "Garansi kualitas bahan",
     returns: "Pengembalian gratis dalam 7 hari",
   },
-}
+  "4": {
+    id: "4",
+    title: "Sisa Kain Linen Berkualitas",
+    price: 95000,
+    rating: 4.7,
+    reviews: 15,
+    seller: "Supplier Tekstil Jatim",
+    sellerRating: 4.8,
+    images: ["/linen-fabric-waste.jpg"],
+    material: "Kain Linen",
+    originalMaterial:
+      "Sisa kain linen premium dari industri tekstil Jawa Timur",
+    weight: "40 kg",
+    description:
+      "Sisa kain linen berkualitas tinggi dari industri tekstil, cocok untuk berbagai kebutuhan produksi seperti pakaian, dekorasi rumah, atau proyek upcycle. Kain memiliki tekstur lembut, serat kuat, dan daya serap tinggi.",
+    story:
+      "Kami bekerja sama dengan pabrik tekstil di Jawa Timur untuk mengumpulkan sisa potongan kain linen berkualitas. Daripada dibuang, kain ini kami pilah dan bersihkan agar dapat digunakan kembali oleh pelaku industri kreatif dan pengrajin lokal. Setiap batch kain memiliki karakter alami yang membuatnya istimewa.",
+    features: [
+      "Berat: 40 kg per batch",
+      "Jenis: Linen polos dan bermotif ringan",
+      "Kondisi: Baru (sisa produksi pabrik)",
+      "Tekstur: Lembut dan kuat",
+      "Warna: Natural beige, putih, dan pastel",
+      "Cocok untuk: pakaian, home decor, dan produk upcycle",
+    ],
+    shipping: "Gratis ongkir ke seluruh Indonesia",
+    warranty: "Garansi bahan sesuai deskripsi",
+    returns: "Pengembalian gratis dalam 7 hari",
+  },
+};
 
 export default function ProductDetail({ params }: { params: { id: string } }) {
-  const [isFavorite, setIsFavorite] = useState(false)
-  const [quantity, setQuantity] = useState(1)
+  const [isFavorite, setIsFavorite] = useState(false);
+  const [quantity, setQuantity] = useState(1);
 
-  const product = productData[params.id] || productData["1"]
+  const product = productData[params.id] || productData["1"];
 
   return (
     <div className="min-h-screen bg-ivory">
@@ -131,7 +160,11 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   key={idx}
                   className="bg-teal-50 rounded-2xl overflow-hidden h-24 cursor-pointer hover:ring-2 ring-teal transition-all"
                 >
-                  <img src={img || "/placeholder.svg"} alt={`View ${idx + 1}`} className="w-full h-full object-cover" />
+                  <img
+                    src={img || "/placeholder.svg"}
+                    alt={`View ${idx + 1}`}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               ))}
             </div>
@@ -143,14 +176,20 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             <div>
               <div className="flex items-start justify-between mb-4">
                 <div className="flex-1">
-                  <h1 className="text-3xl font-bold text-gray-900 mb-3 text-balance">{product.title}</h1>
+                  <h1 className="text-3xl font-bold text-gray-900 mb-3 text-balance">
+                    {product.title}
+                  </h1>
                   <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2">
                       <div className="flex gap-1">
                         {[...Array(5)].map((_, i) => (
                           <span
                             key={i}
-                            className={`text-lg ${i < Math.floor(product.rating) ? "text-gold" : "text-gray-300"}`}
+                            className={`text-lg ${
+                              i < Math.floor(product.rating)
+                                ? "text-gold"
+                                : "text-gray-300"
+                            }`}
                           >
                             ★
                           </span>
@@ -166,7 +205,12 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   onClick={() => setIsFavorite(!isFavorite)}
                   className="p-3 bg-white rounded-full shadow-sm hover:bg-teal-50 transition-colors"
                 >
-                  <Heart size={24} className={isFavorite ? "fill-red-500 text-red-500" : "text-gray-400"} />
+                  <Heart
+                    size={24}
+                    className={
+                      isFavorite ? "fill-red-500 text-red-500" : "text-gray-400"
+                    }
+                  />
                 </button>
               </div>
             </div>
@@ -176,15 +220,21 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
               <Leaf className="text-green flex-shrink-0 mt-1" size={20} />
               <div>
                 <p className="font-semibold text-gray-900">Bahan Asal</p>
-                <p className="text-sm text-gray-600">{product.originalMaterial}</p>
+                <p className="text-sm text-gray-600">
+                  {product.originalMaterial}
+                </p>
               </div>
             </div>
 
             {/* Price */}
             <div className="border-b-2 border-gray-200 pb-6">
               <p className="text-sm text-gray-600 mb-2">Harga</p>
-              <p className="text-4xl font-bold text-teal">Rp {product.price.toLocaleString("id-ID")}</p>
-              <p className="text-sm text-gray-600 mt-2">Berat/Jumlah: {product.weight}</p>
+              <p className="text-4xl font-bold text-teal">
+                Rp {product.price.toLocaleString("id-ID")}
+              </p>
+              <p className="text-sm text-gray-600 mt-2">
+                Berat/Jumlah: {product.weight}
+              </p>
             </div>
 
             {/* Quantity & Add to Cart */}
@@ -208,15 +258,21 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 </div>
               </div>
 
-              <button className="w-full btn-primary text-lg py-4">Tambah ke Keranjang</button>
-              <button className="w-full btn-secondary text-lg py-4">Hubungi Penjual</button>
+              <button className="w-full btn-primary text-lg py-4">
+                Tambah ke Keranjang
+              </button>
+              <button className="w-full btn-secondary text-lg py-4">
+                Hubungi Penjual
+              </button>
             </div>
 
             {/* Seller Info */}
             <div className="bg-white rounded-2xl p-5 border-2 border-gray-100">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="font-semibold text-gray-900">{product.seller}</p>
+                  <p className="font-semibold text-gray-900">
+                    {product.seller}
+                  </p>
                   <div className="flex items-center gap-2 mt-1">
                     <div className="flex gap-1">
                       {[...Array(5)].map((_, i) => (
@@ -225,7 +281,9 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                         </span>
                       ))}
                     </div>
-                    <span className="text-sm text-gray-600">{product.sellerRating}</span>
+                    <span className="text-sm text-gray-600">
+                      {product.sellerRating}
+                    </span>
                   </div>
                 </div>
                 <button className="px-4 py-2 border-2 border-teal text-teal rounded-full font-semibold hover:bg-teal-50 transition-colors">
@@ -238,15 +296,21 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             <div className="grid grid-cols-3 gap-4">
               <div className="text-center">
                 <Truck className="text-teal mx-auto mb-2" size={24} />
-                <p className="text-sm font-medium text-gray-900">{product.shipping}</p>
+                <p className="text-sm font-medium text-gray-900">
+                  {product.shipping}
+                </p>
               </div>
               <div className="text-center">
                 <Shield className="text-teal mx-auto mb-2" size={24} />
-                <p className="text-sm font-medium text-gray-900">{product.warranty}</p>
+                <p className="text-sm font-medium text-gray-900">
+                  {product.warranty}
+                </p>
               </div>
               <div className="text-center">
                 <RotateCcw className="text-teal mx-auto mb-2" size={24} />
-                <p className="text-sm font-medium text-gray-900">{product.returns}</p>
+                <p className="text-sm font-medium text-gray-900">
+                  {product.returns}
+                </p>
               </div>
             </div>
           </div>
@@ -256,10 +320,16 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-16">
           {/* Description */}
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Deskripsi Produk</h2>
-            <p className="text-gray-600 leading-relaxed mb-6">{product.description}</p>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Deskripsi Produk
+            </h2>
+            <p className="text-gray-600 leading-relaxed mb-6">
+              {product.description}
+            </p>
 
-            <h3 className="text-lg font-semibold text-gray-900 mb-3">Spesifikasi</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-3">
+              Spesifikasi
+            </h3>
             <ul className="space-y-2">
               {product.features.map((feature: string, idx: number) => (
                 <li key={idx} className="flex items-start gap-3 text-gray-600">
@@ -272,12 +342,17 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
           {/* Story */}
           <div className="bg-white rounded-3xl p-8 border-2 border-teal-50">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Cerita di Balik Produk</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Cerita di Balik Produk
+            </h2>
             <p className="text-gray-600 leading-relaxed">{product.story}</p>
             <div className="mt-6 pt-6 border-t-2 border-gray-200">
               <p className="text-sm text-gray-600">
-                <span className="font-semibold text-teal">Dampak Lingkungan:</span> Dengan membeli produk ini, Anda
-                telah membantu mengurangi limbah tekstil dan mendukung ekonomi sirkular yang berkelanjutan.
+                <span className="font-semibold text-teal">
+                  Dampak Lingkungan:
+                </span>{" "}
+                Dengan membeli produk ini, Anda telah membantu mengurangi limbah
+                tekstil dan mendukung ekonomi sirkular yang berkelanjutan.
               </p>
             </div>
           </div>
@@ -285,13 +360,20 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
         {/* Reviews Section */}
         <div className="mt-16 border-t-2 border-gray-200 pt-12">
-          <h2 className="text-2xl font-bold text-gray-900 mb-8">Ulasan Pembeli</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-8">
+            Ulasan Pembeli
+          </h2>
           <div className="space-y-6">
             {[1, 2, 3].map((idx) => (
-              <div key={idx} className="bg-white rounded-2xl p-6 border-2 border-gray-100">
+              <div
+                key={idx}
+                className="bg-white rounded-2xl p-6 border-2 border-gray-100"
+              >
                 <div className="flex items-start justify-between mb-3">
                   <div>
-                    <p className="font-semibold text-gray-900">Pembeli Terverifikasi</p>
+                    <p className="font-semibold text-gray-900">
+                      Pembeli Terverifikasi
+                    </p>
                     <div className="flex gap-1 mt-1">
                       {[...Array(5)].map((_, i) => (
                         <span key={i} className="text-gold">
@@ -300,11 +382,14 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                       ))}
                     </div>
                   </div>
-                  <span className="text-sm text-gray-600">2 hari yang lalu</span>
+                  <span className="text-sm text-gray-600">
+                    2 hari yang lalu
+                  </span>
                 </div>
                 <p className="text-gray-600">
-                  Bahan berkualitas sangat baik dan sesuai dengan deskripsi. Pengiriman cepat dan packaging rapi. Sangat
-                  puas dengan pembelian ini!
+                  Bahan berkualitas sangat baik dan sesuai dengan deskripsi.
+                  Pengiriman cepat dan packaging rapi. Sangat puas dengan
+                  pembelian ini!
                 </p>
               </div>
             ))}
@@ -312,5 +397,5 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
         </div>
       </div>
     </div>
-  )
+  );
 }

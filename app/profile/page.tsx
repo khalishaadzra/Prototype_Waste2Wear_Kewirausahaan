@@ -1,18 +1,18 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import Image from "next/image"
-import { useState } from "react"
+import Link from "next/link";
+import Image from "next/image";
+import { useState } from "react";
 
 export default function ProfilePage() {
-  const [activeTab, setActiveTab] = useState("products")
+  const [activeTab, setActiveTab] = useState("products");
 
   const user = {
-    name: "Budi Santoso",
-    email: "budi@waste2wear.com",
+    name: "Khalisha Adzraini",
+    email: "khalisha@waste2wear.com",
     phone: "+62 812-3456-7890",
     avatar: "/seller-avatar.jpg",
-    bio: "Pengrajin kayu dan furniture daur ulang dengan pengalaman 5 tahun. Mengubah kayu bekas menjadi karya seni yang indah dan fungsional.",
+    bio: "Pengrajin tekstil daur ulang dengan pengalaman 5 tahun. Mengubah kain bekas menjadi produk fashion yang stylish dan fungsional.",
     joinDate: "2022",
     location: "Jakarta, Indonesia",
     stats: {
@@ -22,44 +22,44 @@ export default function ProfilePage() {
       rating: 4.9,
       reviews: 89,
     },
-  }
+  };
 
   const products = [
     {
       id: 1,
-      name: "Meja Kayu Daur Ulang",
-      price: 1200000,
-      image: "/recycled-wooden-table.jpg",
+      name: "Tas Tote Upcycled Denim",
+      price: 250000,
+      image: "/upcycled-denim-tote.jpg",
       status: "Aktif",
       sold: 12,
     },
     {
       id: 2,
-      name: "Kursi Kayu Minimalis",
+      name: "Jaket Patchwork Vintage",
       price: 450000,
-      image: "/wooden-minimalist-chair.jpg",
+      image: "/vintage-patchwork-jacket.jpg",
       status: "Aktif",
       sold: 8,
     },
     {
       id: 3,
-      name: "Rak Buku Kayu Vintage",
-      price: 650000,
-      image: "/vintage-wooden-bookshelf.jpg",
+      name: "Bantal Hias dari Kain Bekas",
+      price: 120000,
+      image: "/upcycled-fabric-pillow.jpg",
       status: "Aktif",
       sold: 5,
     },
-  ]
+  ];
 
   const purchases = [
     {
       id: 1,
-      productName: "Jaket Denim Vintage",
+      productName: "Kemeja Denim Vintage",
       seller: "Siti Nurhaliza",
       price: 250000,
       date: "15 Oktober 2024",
       status: "Diterima",
-      image: "/vintage-denim-jacket.png",
+      image: "/vintage-denim-shirt.jpg",
     },
     {
       id: 2,
@@ -72,29 +72,31 @@ export default function ProfilePage() {
     },
     {
       id: 3,
-      productName: "Lampu Botol Kaca",
+      productName: "Bantal Hias Patchwork",
       seller: "Ahmad Wijaya",
       price: 150000,
       date: "5 Oktober 2024",
       status: "Dalam Pengiriman",
-      image: "/glass-bottle-lamp.jpg",
+      image: "/patchwork-pillow.jpg",
     },
-  ]
+  ];
 
   const reviews = [
     {
       id: 1,
       reviewer: "Siti Nurhaliza",
       rating: 5,
-      comment: "Produk sangat bagus! Sesuai dengan deskripsi dan pengiriman cepat.",
+      comment:
+        "Produk tekstil daur ulangnya sangat bagus! Kualitas premium dan pengiriman cepat.",
       date: "2 minggu lalu",
       avatar: "/reviewer-avatar-1.jpg",
     },
     {
       id: 2,
-      reviewer: "Ahmad Wijaya",
+      reviewer: "Tari Wijaya",
       rating: 4,
-      comment: "Kualitas baik, hanya sedikit ada noda kecil tapi masih bisa dibersihkan.",
+      comment:
+        "Kualitas kain bagus, hanya sedikit ada noda kecil tapi masih bisa dibersihkan.",
       date: "1 bulan lalu",
       avatar: "/reviewer-avatar-2.jpg",
     },
@@ -102,19 +104,20 @@ export default function ProfilePage() {
       id: 3,
       reviewer: "Rina Wijaya",
       rating: 5,
-      comment: "Jaket yang sempurna! Ukuran pas dan kualitas premium.",
+      comment:
+        "Tas upcycled yang sempurna! Model stylish dan kualitas kain premium.",
       date: "1 bulan lalu",
       avatar: "/reviewer-avatar-3.jpg",
     },
-  ]
+  ];
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("id-ID", {
       style: "currency",
       currency: "IDR",
       minimumFractionDigits: 0,
-    }).format(price)
-  }
+    }).format(price);
+  };
 
   return (
     <div className="bg-ivory min-h-screen py-12 px-4">
@@ -132,7 +135,9 @@ export default function ProfilePage() {
               />
             </div>
             <div className="flex-1">
-              <h1 className="text-4xl font-bold text-gray-900 mb-2">{user.name}</h1>
+              <h1 className="text-4xl font-bold text-gray-900 mb-2">
+                {user.name}
+              </h1>
               <p className="text-gray-600 mb-4">{user.bio}</p>
               <div className="flex flex-wrap gap-4 text-sm text-gray-600">
                 <span>📍 {user.location}</span>
@@ -148,23 +153,33 @@ export default function ProfilePage() {
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             <div className="bg-teal-50 rounded-xl p-4 text-center">
-              <p className="text-2xl font-bold text-teal-600">{user.stats.products}</p>
+              <p className="text-2xl font-bold text-teal-600">
+                {user.stats.products}
+              </p>
               <p className="text-sm text-gray-600">Produk</p>
             </div>
             <div className="bg-green-50 rounded-xl p-4 text-center">
-              <p className="text-2xl font-bold text-green-600">{user.stats.sold}</p>
+              <p className="text-2xl font-bold text-green-600">
+                {user.stats.sold}
+              </p>
               <p className="text-sm text-gray-600">Terjual</p>
             </div>
             <div className="bg-blue-50 rounded-xl p-4 text-center">
-              <p className="text-2xl font-bold text-blue-600">{formatPrice(user.stats.revenue)}</p>
+              <p className="text-2xl font-bold text-blue-600">
+                {formatPrice(user.stats.revenue)}
+              </p>
               <p className="text-sm text-gray-600">Revenue</p>
             </div>
             <div className="bg-yellow-50 rounded-xl p-4 text-center">
-              <p className="text-2xl font-bold text-yellow-600">{user.stats.rating}</p>
+              <p className="text-2xl font-bold text-yellow-600">
+                {user.stats.rating}
+              </p>
               <p className="text-sm text-gray-600">Rating</p>
             </div>
             <div className="bg-purple-50 rounded-xl p-4 text-center">
-              <p className="text-2xl font-bold text-purple-600">{user.stats.reviews}</p>
+              <p className="text-2xl font-bold text-purple-600">
+                {user.stats.reviews}
+              </p>
               <p className="text-sm text-gray-600">Ulasan</p>
             </div>
           </div>
@@ -212,15 +227,26 @@ export default function ProfilePage() {
                   className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
                 >
                   <div className="relative h-48 bg-gray-200">
-                    <Image src={product.image || "/placeholder.svg"} alt={product.name} fill className="object-cover" />
+                    <Image
+                      src={product.image || "/placeholder.svg"}
+                      alt={product.name}
+                      fill
+                      className="object-cover"
+                    />
                     <div className="absolute top-4 right-4 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
                       {product.status}
                     </div>
                   </div>
                   <div className="p-4">
-                    <h3 className="font-semibold text-gray-900 mb-2">{product.name}</h3>
-                    <p className="text-sm text-gray-600 mb-3">Terjual: {product.sold}</p>
-                    <p className="text-xl font-bold text-teal-600 mb-4">{formatPrice(product.price)}</p>
+                    <h3 className="font-semibold text-gray-900 mb-2">
+                      {product.name}
+                    </h3>
+                    <p className="text-sm text-gray-600 mb-3">
+                      Terjual: {product.sold}
+                    </p>
+                    <p className="text-xl font-bold text-teal-600 mb-4">
+                      {formatPrice(product.price)}
+                    </p>
                     <div className="flex gap-2">
                       <button className="flex-1 px-4 py-2 bg-teal-100 text-teal-700 rounded-lg font-semibold hover:bg-teal-200 transition-colors">
                         Edit
@@ -238,7 +264,9 @@ export default function ProfilePage() {
 
         {activeTab === "purchases" && (
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Riwayat Pembelian</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              Riwayat Pembelian
+            </h2>
             <div className="space-y-4">
               {purchases.map((purchase) => (
                 <div
@@ -255,15 +283,23 @@ export default function ProfilePage() {
                     />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-semibold text-gray-900 mb-1">{purchase.productName}</h3>
-                    <p className="text-sm text-gray-600 mb-2">Dari: {purchase.seller}</p>
+                    <h3 className="font-semibold text-gray-900 mb-1">
+                      {purchase.productName}
+                    </h3>
+                    <p className="text-sm text-gray-600 mb-2">
+                      Dari: {purchase.seller}
+                    </p>
                     <p className="text-sm text-gray-600">{purchase.date}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-xl font-bold text-teal-600 mb-2">{formatPrice(purchase.price)}</p>
+                    <p className="text-xl font-bold text-teal-600 mb-2">
+                      {formatPrice(purchase.price)}
+                    </p>
                     <span
                       className={`inline-block px-3 py-1 rounded-full text-sm font-semibold ${
-                        purchase.status === "Diterima" ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"
+                        purchase.status === "Diterima"
+                          ? "bg-green-100 text-green-700"
+                          : "bg-blue-100 text-blue-700"
                       }`}
                     >
                       {purchase.status}
@@ -277,10 +313,15 @@ export default function ProfilePage() {
 
         {activeTab === "reviews" && (
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Ulasan dari Pembeli</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              Ulasan dari Pembeli
+            </h2>
             <div className="space-y-6">
               {reviews.map((review) => (
-                <div key={review.id} className="bg-white rounded-2xl p-6 shadow-sm">
+                <div
+                  key={review.id}
+                  className="bg-white rounded-2xl p-6 shadow-sm"
+                >
                   <div className="flex items-start gap-4 mb-4">
                     <div className="w-12 h-12 rounded-full bg-gray-200 flex-shrink-0">
                       <Image
@@ -293,8 +334,12 @@ export default function ProfilePage() {
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-semibold text-gray-900">{review.reviewer}</h4>
-                        <span className="text-sm text-gray-600">{review.date}</span>
+                        <h4 className="font-semibold text-gray-900">
+                          {review.reviewer}
+                        </h4>
+                        <span className="text-sm text-gray-600">
+                          {review.date}
+                        </span>
                       </div>
                       <div className="flex text-yellow-400 mb-2">
                         {[...Array(5)].map((_, i) => (
@@ -312,13 +357,19 @@ export default function ProfilePage() {
 
         {activeTab === "settings" && (
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Pengaturan Akun</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              Pengaturan Akun
+            </h2>
             <div className="space-y-6">
               <div className="bg-white rounded-2xl p-6 shadow-sm">
-                <h3 className="font-semibold text-gray-900 mb-4">Informasi Pribadi</h3>
+                <h3 className="font-semibold text-gray-900 mb-4">
+                  Informasi Pribadi
+                </h3>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-2">Nama Lengkap</label>
+                    <label className="block text-sm font-semibold text-gray-900 mb-2">
+                      Nama Lengkap
+                    </label>
                     <input
                       type="text"
                       defaultValue={user.name}
@@ -326,7 +377,9 @@ export default function ProfilePage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-2">Email</label>
+                    <label className="block text-sm font-semibold text-gray-900 mb-2">
+                      Email
+                    </label>
                     <input
                       type="email"
                       defaultValue={user.email}
@@ -334,7 +387,9 @@ export default function ProfilePage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-2">Nomor Telepon</label>
+                    <label className="block text-sm font-semibold text-gray-900 mb-2">
+                      Nomor Telepon
+                    </label>
                     <input
                       type="tel"
                       defaultValue={user.phone}
@@ -342,7 +397,9 @@ export default function ProfilePage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-2">Bio</label>
+                    <label className="block text-sm font-semibold text-gray-900 mb-2">
+                      Bio
+                    </label>
                     <textarea
                       defaultValue={user.bio}
                       rows={4}
@@ -372,5 +429,5 @@ export default function ProfilePage() {
         )}
       </div>
     </div>
-  )
+  );
 }
